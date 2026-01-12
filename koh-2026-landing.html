@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>King of the Hammers 2026 | World.Dirt powered by DirtHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d0d0d;
+            --bg-panel: #1a1a1a;
+            --accent-gold: #d4a84b;
+            --accent-gold-bright: #f5c96a;
+            --alert-red: #c9534a;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --border-dark: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Radial glow behind logo */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(ellipse at center, rgba(212, 168, 75, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .branding {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .world-dirt {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 0.1em;
+        }
+
+        .world-dirt span {
+            color: var(--accent-gold);
+        }
+
+        .powered-by {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .powered-by img {
+            height: 16px;
+            opacity: 0.7;
+        }
+
+        .alert-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(201, 83, 74, 0.15);
+            border: 1px solid var(--alert-red);
+            color: var(--alert-red);
+            padding: 8px 14px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .alert-btn:hover {
+            background: var(--alert-red);
+            color: white;
+        }
+
+        .alert-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Hero - Main Logo */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 16px 0;
+            min-height: 0;
+        }
+
+        .main-logo {
+            max-width: 420px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .main-logo img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.5));
+        }
+
+        .event-info {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+        }
+
+        .event-info span {
+            color: var(--accent-gold);
+        }
+
+        /* CTA Grid */
+        .cta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .cta-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dark);
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-gold);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .cta-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .cta-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .cta-icon {
+            width: 36px;
+            height: 36px;
+            margin-bottom: 10px;
+        }
+
+        .cta-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--accent-gold);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .cta-card:hover .cta-icon svg {
+            filter: drop-shadow(0 0 8px rgba(212, 168, 75, 0.5));
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: #4caf50;
+            margin-bottom: 6px;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: #4caf50;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .cta-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        /* Secondary Grid */
+        .secondary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+            flex-shrink: 0;
+        }
+
+        .secondary-card {
+            background: transparent;
+            border: 1px solid var(--border-dark);
+            padding: 12px 16px;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .secondary-card:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* Alert Row */
+        .alert-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(201, 83, 74, 0.1);
+            border: 2px solid var(--alert-red);
+            color: var(--alert-red);
+            padding: 16px 24px;
+            margin-top: 16px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .alert-row svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .alert-row:hover {
+            background: var(--alert-red);
+            color: white;
+            box-shadow: 0 0 30px rgba(201, 83, 74, 0.4);
+        }
+
+        /* Mobile */
+        @media (max-width: 700px) {
+            .page {
+                padding: 12px 16px;
+            }
+
+            .header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .branding {
+                gap: 10px;
+            }
+
+            .world-dirt {
+                font-size: 1.1rem;
+            }
+
+            .powered-by {
+                font-size: 0.55rem;
+            }
+
+            .powered-by img {
+                height: 14px;
+            }
+
+            .main-logo {
+                max-width: 280px;
+            }
+
+            .event-info {
+                font-size: 0.75rem;
+            }
+
+            .cta-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .cta-card {
+                padding: 14px 8px;
+            }
+
+            .cta-icon {
+                width: 28px;
+                height: 28px;
+                margin-bottom: 8px;
+            }
+
+            .cta-title {
+                font-size: 0.7rem;
+            }
+
+            .live-badge {
+                font-size: 0.5rem;
+            }
+
+            .live-dot {
+                width: 5px;
+                height: 5px;
+            }
+
+            .alert-row {
+                padding: 12px 16px;
+                font-size: 0.85rem;
+                margin-top: 10px;
+                gap: 8px;
+            }
+
+            .alert-row svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .secondary-grid {
+                gap: 10px;
+                margin-top: 10px;
+            }
+
+            .secondary-card {
+                padding: 10px 8px;
+                font-size: 0.65rem;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .main-logo {
+                max-width: 240px;
+            }
+
+            .cta-card {
+                padding: 12px 8px;
+            }
+
+            .cta-icon {
+                width: 24px;
+                height: 24px;
+                margin-bottom: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <div class="branding">
+                <div class="world-dirt">World<span>.</span>Dirt</div>
+                <div class="powered-by">
+                    powered by
+                    <img src="https://dirthub.tech/app/livemap/images/dirthub-logo.svg" alt="DirtHub">
+                </div>
+            </div>
+
+        </header>
+
+        <main class="hero">
+            <div class="main-logo">
+                <img src="https://kingofthehammers.com/wp-content/uploads/2025/10/KOH_EVENT_LOGO_2026.png" alt="King of the Hammers 2026">
+            </div>
+            <p class="event-info">Johnson Valley, CA <span>•</span> Jan 31 – Feb 9, 2026</p>
+        </main>
+
+        <nav class="cta-grid">
+            <a href="#live-feeds" class="cta-card">
+                <div class="live-badge">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+                <div class="cta-icon">
+                    <svg viewBox="0 0 36 36">
+                        <rect x="4" y="6" width="28" height="18" rx="2"/>
+                        <polygon points="14,11 14,19 22,15"/>
+                        <line x1="12" y1="30" x2="24" y2="30"/>
+                        <line x1="18" y1="24" x2="18" y2="30"/>
+                    </svg>
+                </div>
+                <span class="cta-title">Live Feeds</span>
+            </a>
+
+            <a href="#live-map" class="cta-card">
+                <div class="live-badge">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+                <div class="cta-icon">
+                    <svg viewBox="0 0 36 36">
+                        <path d="M18 3C11 3 6 8 6 14c0 9 12 19 12 19s12-10 12-19c0-6-5-11-12-11z"/>
+                        <circle cx="18" cy="14" r="4"/>
+                    </svg>
+                </div>
+                <span class="cta-title">Live Map</span>
+            </a>
+
+            <a href="#redeem" class="cta-card">
+                <div class="cta-icon" style="margin-top: 18px;">
+                    <svg viewBox="0 0 36 36">
+                        <rect x="4" y="8" width="28" height="20" rx="2"/>
+                        <line x1="4" y1="14" x2="32" y2="14"/>
+                        <circle cx="26" cy="22" r="4"/>
+                        <path d="M24 22l1.5 1.5 3-3"/>
+                    </svg>
+                </div>
+                <span class="cta-title">Redeem Ticket</span>
+            </a>
+        </nav>
+
+        <div class="secondary-grid">
+            <a href="#drivers" class="secondary-card">Drivers</a>
+            <a href="#event-map" class="secondary-card">Event Map</a>
+            <a href="#videos" class="secondary-card">Videos</a>
+        </div>
+
+        <a href="#alert" class="alert-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 22h20L12 2z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <circle cx="12" cy="17" r="1" fill="currentColor"/>
+            </svg>
+            Alert Security / Police
+        </a>
+    </div>
+</body>
+</html>
